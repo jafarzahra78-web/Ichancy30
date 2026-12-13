@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOLDEN TREE x20,000 | منصة الألعاب</title>
+  <style>
+    :root {
+      --bg-dark: #0a0614;
+      --bg-purple-deep: #140928;
+      --bg-purple-card: #1f0e3d;
+      --gold: #fbbf24;
+      --gold-bright: #fde047;
+      --gold-dark: #b45309;
+      --green: #22c55e;
+      --text-main: #ffffff;
+      --text-muted: #c4b5fd;
+      --border-gold: rgba(251, 191, 36, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 25%, #3b146e 0%, #16092c 55%, #090412 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Header */
+    .top-bar {
+      width: 100%;
+      background: #0d111c;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-deposit {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 0.4rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .brand-logo .bolt {
+      color: #38bdf8;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Game Container */
+    .game-wrapper {
+      width: 100%;
+      max-width: 460px;
+      padding: 0.75rem 0.85rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    /* Jackpot Strips */
+    .jackpot-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .jp-box {
+      background: linear-gradient(180deg, #2b1252 0%, #16082e 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 0.25rem 0.2rem;
+      text-align: center;
+    }
+
+    .jp-label {
+      font-size: 0.58rem;
+      color: var(--gold);
+      font-weight: 800;
+      display: block;
+    }
+
+    .jp-val {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Game Logo Banner */
+    .title-banner {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .title-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, #2e1065 0%, #170636 100%);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.25rem 1.1rem;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+      letter-spacing: 0.5px;
+    }
+
+    .title-sub {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+      margin-top: 2px;
+    }
+
+    /* 5x3 Slot Reels Frame */
+    .reels-frame {
+      width: 100%;
+      background: linear-gradient(180deg, #1b0b3b 0%, #0e0521 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 0.45rem;
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.4), inset 0 0 18px rgba(251, 191, 36, 0.2);
+      position: relative;
+      margin-bottom: 0.65rem;
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35rem;
+      direction: ltr;
+    }
+
+    .reel-col {
+      background: rgba(10, 4, 24, 0.75);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slot-cell {
+      height: 64px;
+      background: linear-gradient(180deg, #27134d 0%, #160930 100%);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.05rem;
+      position: relative;
+      transition: transform 0.15s;
+      user-select: none;
+    }
+
+    .slot-cell.spinning {
+      animation: reelBlur 0.1s infinite alternate;
+      filter: blur(1px);
+    }
+
+    @keyframes reelBlur {
+      from { transform: translateY(-4px); }
+      to { transform: translateY(4px); }
+    }
+
+    .slot-cell.win-highlight {
+      border: 2px solid var(--gold-bright);
+      background: radial-gradient(circle, rgba(251,191,36,0.35) 0%, rgba(39,19,77,0.9) 100%);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+      animation: pulseWin 0.6s infinite alternate;
+    }
+
+    @keyframes pulseWin {
+      from { transform: scale(0.98); }
+      to { transform: scale(1.04); }
+    }
+
+    /* Expanding Wild Golden Tree Overlay */
+    .expanded-wild-banner {
+      position: absolute;
+      inset: 2px;
+      background: linear-gradient(180deg, #422006 0%, #1c1004 50%, #451a03 100%);
+      border: 2px solid var(--gold-bright);
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.15rem;
+      z-index: 10;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.8);
+      animation: expandPop 0.35s ease-out;
+    }
+
+    @keyframes expandPop {
+      from { transform: scaleY(0.2); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    .wild-tree-art {
+      font-size: 3.1rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.9));
+    }
+
+    .wild-label {
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      letter-spacing: 0.5px;
+    }
+
+    .wild-mult-badge {
+      background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+      color: #000;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      border: 1.5px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .scatter-tag {
+      position: absolute;
+      bottom: 2px;
+      font-size: 0.55rem;
+      font-weight: 900;
+      background: #16a34a;
+      color: #fff;
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    /* Last Win Bar */
+    .win-banner {
+      width: 100%;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 0.65rem;
+      min-height: 22px;
+      text-shadow: 0 1px 4px #000;
+    }
+
+    /* Bet Preset Pills */
+    .bet-presets {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .preset-btn {
+      background: rgba(31, 14, 61, 0.85);
+      border: 1.5px solid rgba(196, 181, 253, 0.35);
+      color: #fff;
+      padding: 0.42rem 0.2rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, #581c87 0%, #3b0764 100%);
+      color: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Bottom Control Cluster */
+    .controls-cluster {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .buy-bonus-btn {
+      background: linear-gradient(180deg, #6d28d9 0%, #3b0764 100%);
+      border: 1.5px solid #a78bfa;
+      color: #fff;
+      border-radius: 12px;
+      padding: 0.55rem 0.75rem;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.4);
+    }
+
+    .buy-bonus-btn small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--gold-bright);
+    }
+
+    .spin-main-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4c1d95 0%, #1e0944 100%);
+      border: 3px solid var(--gold);
+      color: #fff;
+      font-size: 1.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+      transition: transform 0.1s;
+    }
+
+    .spin-main-btn:active {
+      transform: scale(0.94);
+    }
+
+    .spin-main-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .side-mini-controls {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .circle-mini-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(31, 14, 61, 0.9);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle-mini-btn.active {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    /* Balance Footer Bar */
+    .balance-footer {
+      width: 100%;
+      background: rgba(13, 6, 28, 0.9);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .balance-footer strong {
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 4, 18, 0.92);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #240f47 0%, #120626 100%);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.1rem;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .paytable-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .pay-item {
+      background: rgba(10, 4, 22, 0.7);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 8px;
+      padding: 0.55rem;
+      text-align: center;
+    }
+
+    .pay-item .sym {
+      font-size: 1.8rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .pay-item .rates {
+      font-size: 0.72rem;
+      color: #e9d5ff;
+      line-height: 1.35;
+    }
+
+    .bonus-option {
+      background: rgba(10, 4, 22, 0.85);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .bonus-option:hover {
+      background: rgba(251, 191, 36, 0.15);
+    }
+
+    .play-green-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #84cc16 0%, #4d7c0f 100%);
+      border: 2px solid var(--gold-bright);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 0.6rem;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="btn-deposit" onclick="refillBalance()">إيداع +</button>
+    <div class="brand-logo"><span class="bolt">⚡</span>chancy</div>
+    <div class="header-actions">
+      <button class="icon-btn" title="جدول الدفع والقواعد" onclick="openPaytable()">ⓘ</button>
+      <button class="icon-btn" title="إعادة ضبط" onclick="refillBalance()">↻</button>
+    </div>
+  </div>
+
+  <!-- Main Game Area -->
+  <div class="game-wrapper">
+
+    <!-- Jackpots -->
+    <div class="jackpot-bar">
+      <div class="jp-box"><span class="jp-label">GRAND</span><span class="jp-val">4,823,667</span></div>
+      <div class="jp-box"><span class="jp-label">MAJOR</span><span class="jp-val">19,382</span></div>
+      <div class="jp-box"><span class="jp-label">MINOR</span><span class="jp-val">12,913</span></div>
+      <div class="jp-box"><span class="jp-label">MINI</span><span class="jp-val">885</span></div>
+    </div>
+
+    <!-- Title Logo -->
+    <div class="title-banner">
+      <div class="title-pill">GOLDEN TREE</div>
+      <div class="title-sub">x20,000</div>
+    </div>
+
+    <!-- 5x3 Slot Reels -->
+    <div class="reels-frame">
+      <div class="reels-grid" id="reelsGrid"></div>
+    </div>
+
+    <!-- Win Display -->
+    <div class="win-banner" id="winBanner">المكسب الأخير: 0.00 NSP</div>
+
+    <!-- Bet Presets (50K - 300K) -->
+    <div class="bet-presets">
+      <button class="preset-btn active" onclick="selectBet(this, 50000)">50K</button>
+      <button class="preset-btn" onclick="selectBet(this, 100000)">100K</button>
+      <button class="preset-btn" onclick="selectBet(this, 150000)">150K</button>
+      <button class="preset-btn" onclick="selectBet(this, 250000)">250K</button>
+      <button class="preset-btn" onclick="selectBet(this, 300000)">300K</button>
+    </div>
+
+    <!-- Spin & Bonus Controls -->
+    <div class="controls-cluster">
+      <button class="buy-bonus-btn" id="buyBonusBtn" onclick="openBonusModal()">
+        شراء مكافأة
+        <small id="freeSpinCounter">بونص Wild</small>
+      </button>
+
+      <button class="spin-main-btn" id="spinBtn" onclick="handleSpin()">🔄</button>
+
+      <div class="side-mini-controls">
+        <button class="circle-mini-btn" id="turboBtn" onclick="toggleTurbo()" title="تدوير سريع">⚡</button>
+        <button class="circle-mini-btn" id="doubleChanceBtn" onclick="toggleDoubleChance()" title="مضاعفة فرصة البونص">x2</button>
+      </div>
+    </div>
+
+    <!-- Balance Footer -->
+    <div class="balance-footer">
+      <span>الرهان: <strong id="currentBetDisplay">50,000</strong> NSP</span>
+      <span>الرصيد: <strong id="balanceDisplay">25,178,431.00</strong> NSP</span>
+    </div>
+
+  </div>
+
+  <!-- Paytable & Rules Modal -->
+  <div class="modal-overlay" id="paytableModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 style="color: var(--gold-bright);">قواعد وجدول الدفع - GOLDEN TREE</h3>
+        <button class="icon-btn" onclick="closeModal('paytableModal')">✕</button>
+      </div>
+      <div class="paytable-grid">
+        <div class="pay-item">
+          <div class="sym">7️⃣</div>
+          <div class="rates"><strong>الرقم 7</strong><br>5x: 300x الرهان<br>4x: 15x | 3x: 3x</div>
+        </div>
+        <div class="pay-item">
+          <div class="sym">🍉 🍇</div>
+          <div class="rates"><strong>البطيخ والعنب</strong><br>5x: 42x الرهان<br>4x: 7.2x | 3x: 2.4x</div>
+        </div>
+        <div class="pay-item">
+          <div class="sym">🔔</div>
+          <div class="rates"><strong>الجرس الذهبي</strong><br>5x: 12x الرهان<br>4x: 2.4x | 3x: 1.2x</div>
+        </div>
+        <div class="pay-item">
+          <div class="sym">🍒 🍊 🍋 🫐</div>
+          <div class="rates"><strong>الفواكه</strong><br>5x: 9x الرهان<br>4x: 1.8x | 3x: 0.6x</div>
+        </div>
+        <div class="pay-item">
+          <div class="sym">💲</div>
+          <div class="rates"><strong>SCATTER الدولار</strong><br>5x: 60x | 4x: 12x<br>3x: 3x في أي مكان</div>
+        </div>
+        <div class="pay-item">
+          <div class="sym">⭐</div>
+          <div class="rates"><strong>SCATTER النجمة</strong><br>البكرات 1 و 3 و 5<br>يمنح 12x الرهان</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.4); padding:0.65rem; border-radius:8px; font-size:0.78rem; line-height:1.5; color:#e9d5ff;">
+        <strong>🌳 رمز الإكسباندينغ وايلد (Expanding Wild):</strong><br>
+        يتوسع رمز الشجرة الذهبية ليغطي كامل البكرة ويحمل مضاعفاً عشوائياً <strong>(x2, x3, x5, x10)</strong> يضاعف أي مكسب يمر عبره! عدد الخطوط الرابحة: <strong>10 خطوط</strong> من اليسار إلى اليمين.
+      </div>
+      <button class="play-green-btn" onclick="closeModal('paytableModal')">العب</button>
+    </div>
+  </div>
+
+  <!-- Buy Bonus Modal -->
+  <div class="modal-overlay" id="bonusModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 style="color: var(--gold-bright);">شراء العلاوة (Expanding Wild)</h3>
+        <button class="icon-btn" onclick="closeModal('bonusModal')">✕</button>
+      </div>
+      <div class="bonus-option" onclick="activatePurchasedBonus(1, 75)">
+        <div>
+          <strong style="color:var(--gold-bright);">🌳 واحد Wild مضمون</strong>
+          <div style="font-size:0.75rem; color:#c4b5fd;">5 لفات مجانية + شجرة Wild مضمونة في كل لفة</div>
+        </div>
+        <div style="text-align:left; font-weight:900; color:var(--green);" id="bonusPrice1">3,750,000</div>
+      </div>
+      <div class="bonus-option" onclick="activatePurchasedBonus(2, 175)">
+        <div>
+          <strong style="color:var(--gold-bright);">🌳🌳 رمزين Wild مضمونين</strong>
+          <div style="font-size:0.75rem; color:#c4b5fd;">5 لفات مجانية + شجرتين Wild بمضاعفات حتى x10</div>
+        </div>
+        <div style="text-align:left; font-weight:900; color:var(--green);" id="bonusPrice2">8,750,000</div>
+      </div>
+      <div class="bonus-option" onclick="activatePurchasedBonus(3, 350)">
+        <div>
+          <strong style="color:var(--gold-bright);">🌳🌳🌳 ثلاثة Wild مضمونة</strong>
+          <div style="font-size:0.75rem; color:#c4b5fd;">فرصة الوصول إلى المضاعف الأقصى x20,000</div>
+        </div>
+        <div style="text-align:left; font-weight:900; color:var(--green);" id="bonusPrice3">17,500,000</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let balance = 25178431.00;
+    let currentBet = 50000;
+    let isSpinning = false;
+    let isTurbo = false;
+    let doubleChance = false;
+
+    const SYMBOLS = [
+      { id: 'seven',  icon: '7️⃣', p3: 3,   p4: 15,  p5: 300, weight: 2 },
+      { id: 'melon',  icon: '🍉', p3: 2.4, p4: 7.2, p5: 42,  weight: 5 },
+      { id: 'grape',  icon: '🍇', p3: 2.4, p4: 7.2, p5: 42,  weight: 5 },
+      { id: 'bell',   icon: '🔔', p3: 1.2, p4: 2.4, p5: 12,  weight: 9 },
+      { id: 'cherry', icon: '🍒', p3: 0.6, p4: 1.8, p5: 9,   weight: 20 },
+      { id: 'orange', icon: '🍊', p3: 0.6, p4: 1.8, p5: 9,   weight: 20 },
+      { id: 'lemon',  icon: '🍋', p3: 0.6, p4: 1.8, p5: 9,   weight: 20 },
+      { id: 'plum',   icon: '🫐', p3: 0.6, p4: 1.8, p5: 9,   weight: 20 }
+    ];
+
+    const PAYLINES = [
+      [1, 1, 1, 1, 1],
+      [0, 0, 0, 0, 0],
+      [2, 2, 2, 2, 2],
+      [0, 1, 2, 1, 0],
+      [2, 1, 0, 1, 2],
+      [0, 0, 1, 2, 2],
+      [2, 2, 1, 0, 0],
+      [1, 2, 2, 2, 1],
+      [1, 0, 0, 0, 1],
+      [0, 1, 1, 1, 0]
+    ];
+
+    const WILD_MULTS = [2, 2, 2, 3, 3, 5, 10];
+
+    // Dynamic Bet-Based Odds Scaling: higher bet => lower match probability & smaller payout factor
+    function getBetDifficultyConfig() {
+      if (currentBet <= 50000) {
+        return { winChance: 0.36, payoutScale: 0.85, wildProb: 0.045, scatterProb: 0.015 };
+      } else if (currentBet <= 100000) {
+        return { winChance: 0.28, payoutScale: 0.65, wildProb: 0.032, scatterProb: 0.011 };
+      } else if (currentBet <= 150000) {
+        return { winChance: 0.22, payoutScale: 0.48, wildProb: 0.022, scatterProb: 0.008 };
+      } else if (currentBet <= 250000) {
+        return { winChance: 0.16, payoutScale: 0.32, wildProb: 0.014, scatterProb: 0.005 };
+      } else {
+        // 300K max bet: lowest match frequency and tightest return
+        return { winChance: 0.11, payoutScale: 0.22, wildProb: 0.008, scatterProb: 0.003 };
+      }
+    }
+
+    function formatNum(num) {
+      return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateUI() {
+      document.getElementById('balanceDisplay').textContent = formatNum(balance);
+      const effectiveBet = doubleChance ? currentBet * 1.25 : currentBet;
+      document.getElementById('currentBetDisplay').textContent = effectiveBet.toLocaleString('en-US');
+      document.getElementById('bonusPrice1').textContent = (currentBet * 75).toLocaleString('en-US');
+      document.getElementById('bonusPrice2').textContent = (currentBet * 175).toLocaleString('en-US');
+      document.getElementById('bonusPrice3').textContent = (currentBet * 350).toLocaleString('en-US');
+    }
+
+    function refillBalance() {
+      balance = 25178431.00;
+      updateUI();
+    }
+
+    function selectBet(btn, amount) {
+      if (isSpinning) return;
+      currentBet = amount;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateUI();
+    }
+
+    function toggleTurbo() {
+      isTurbo = !isTurbo;
+      document.getElementById('turboBtn').classList.toggle('active', isTurbo);
+    }
+
+    function toggleDoubleChance() {
+      if (isSpinning) return;
+      doubleChance = !doubleChance;
+      document.getElementById('doubleChanceBtn').classList.toggle('active', doubleChance);
+      updateUI();
+    }
+
+    function openPaytable() {
+      document.getElementById('paytableModal').classList.add('open');
+    }
+
+    function openBonusModal() {
+      if (isSpinning) return;
+      updateUI();
+      document.getElementById('bonusModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function initReels() {
+      const grid = document.getElementById('reelsGrid');
+      grid.innerHTML = '';
+      const initialIcons = [
+        ['🍇', '🍊', '🍇'],
+        ['🍉', '🍉', '🔔'],
+        ['🍉', '🍊', '🫐'],
+        ['🔔', '🍉', '🍒'],
+        ['🍒', '🍇', '🍇']
+      ];
+      for (let c = 0; c < 5; c++) {
+        const col = document.createElement('div');
+        col.className = 'reel-col';
+        col.id = `reel-col-${c}`;
+        for (let r = 0; r < 3; r++) {
+          const cell = document.createElement('div');
+          cell.className = 'slot-cell';
+          cell.id = `cell-${c}-${r}`;
+          cell.textContent = initialIcons[c][r];
+          col.appendChild(cell);
+        }
+        grid.appendChild(col);
+      }
+    }
+
+    function pickRandomCell(colIdx, scatterProb, excludeIds = []) {
+      const r = Math.random();
+      if (r < scatterProb) return { id: 'dollar', icon: '💲' };
+      if ((colIdx === 0 || colIdx === 2 || colIdx === 4) && r < scatterProb * 2) {
+        return { id: 'star', icon: '⭐' };
+      }
+      const pool = SYMBOLS.filter(s => !excludeIds.includes(s.id));
+      const activePool = pool.length > 0 ? pool : SYMBOLS;
+      const totalWeight = activePool.reduce((s, item) => s + item.weight, 0);
+      let rnd = Math.random() * totalWeight;
+      for (const sym of activePool) {
+        if (rnd < sym.weight) return { ...sym };
+        rnd -= sym.weight;
+      }
+      return { ...activePool[activePool.length - 1] };
+    }
+
+    // Builds a guaranteed non-winning 5x3 grid by ensuring reel 2 (index 1) shares no symbols with reel 1 (index 0)
+    function generateLosingGrid(scatterProb) {
+      const col0 = Array.from({ length: 3 }, () => pickRandomCell(0, scatterProb * 0.5));
+      const forbiddenOnCol1 = col0.map(s => s.id);
+      const col1 = Array.from({ length: 3 }, () => pickRandomCell(1, scatterProb * 0.5, forbiddenOnCol1));
+      const col2 = Array.from({ length: 3 }, () => pickRandomCell(2, scatterProb * 0.5));
+      const col3 = Array.from({ length: 3 }, () => pickRandomCell(3, scatterProb * 0.5));
+      const col4 = Array.from({ length: 3 }, () => pickRandomCell(4, scatterProb * 0.5));
+      return [col0, col1, col2, col3, col4];
+    }
+
+    function handleSpin() {
+      if (isSpinning) return;
+      const cost = doubleChance ? currentBet * 1.25 : currentBet;
+      if (balance < cost) {
+        alert('الرصيد غير كافٍ! اضغط على زر "إيداع +" لإعادة شحن الرصيد التجريبي.');
+        return;
+      }
+      balance -= cost;
+      updateUI();
+      runSpinSequence(0);
+    }
+
+    async function activatePurchasedBonus(guaranteedWilds, multCost) {
+      closeModal('bonusModal');
+      const totalCost = currentBet * multCost;
+      if (balance < totalCost) {
+        alert('الرصيد غير كافٍ لشراء هذه العلاوة.');
+        return;
+      }
+      balance -= totalCost;
+      updateUI();
+
+      let bonusTotalWin = 0;
+      const counterEl = document.getElementById('freeSpinCounter');
+      for (let i = 5; i >= 1; i--) {
+        counterEl.textContent = `لفات مجانية: ${i}`;
+        const win = await runSpinSequence(guaranteedWilds);
+        bonusTotalWin += win;
+        await new Promise(res => setTimeout(res, 700));
+      }
+      counterEl.textContent = 'بونص Wild';
+      document.getElementById('winBanner').textContent = `🏆 إجمالي ربح البونص: ${formatNum(bonusTotalWin)} NSP!`;
+    }
+
+    function runSpinSequence(guaranteedWildCount) {
+      return new Promise(resolve => {
+        isSpinning = true;
+        document.getElementById('spinBtn').disabled = true;
+        document.getElementById('buyBonusBtn').disabled = true;
+        document.getElementById('winBanner').textContent = 'جاري الدوران...';
+
+        document.querySelectorAll('.expanded-wild-banner').forEach(el => el.remove());
+        document.querySelectorAll('.slot-cell').forEach(c => {
+          c.classList.remove('win-highlight');
+          c.classList.add('spinning');
+        });
+
+        const cfg = getBetDifficultyConfig();
+        const allowWinRoll = guaranteedWildCount > 0 || (Math.random() < cfg.winChance);
+
+        // Build 5x3 result respecting medium-to-low match chance & bet scaling
+        const grid = allowWinRoll
+          ? Array.from({ length: 5 }, (_, c) => Array.from({ length: 3 }, () => pickRandomCell(c, cfg.scatterProb)))
+          : generateLosingGrid(cfg.scatterProb);
+
+        // Determine Expanding Wild columns
+        const wildCols = {};
+        if (guaranteedWildCount > 0) {
+          const available = [0, 1, 2, 3, 4];
+          for (let w = 0; w < guaranteedWildCount; w++) {
+            const pickIdx = Math.floor(Math.random() * available.length);
+            const col = available.splice(pickIdx, 1)[0];
+            wildCols[col] = WILD_MULTS[Math.floor(Math.random() * WILD_MULTS.length)];
+          }
+        } else if (allowWinRoll) {
+          const wildProb = doubleChance ? cfg.wildProb * 1.4 : cfg.wildProb;
+          for (let c = 0; c < 5; c++) {
+            if (Math.random() < wildProb) {
+              wildCols[c] = WILD_MULTS[Math.floor(Math.random() * WILD_MULTS.length)];
+            }
+          }
+        }
+
+        const stepDelay = isTurbo ? 35 : 70;
+        let ticks = 0;
+
+        const timer = setInterval(() => {
+          ticks++;
+          for (let c = 0; c < 5; c++) {
+            const stopTick = 5 + c * 2;
+            if (ticks < stopTick) {
+              for (let r = 0; r < 3; r++) {
+                const cell = document.getElementById(`cell-${c}-${r}`);
+                cell.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)].icon;
+              }
+            } else if (ticks === stopTick) {
+              for (let r = 0; r < 3; r++) {
+                const cell = document.getElementById(`cell-${c}-${r}`);
+                cell.classList.remove('spinning');
+                const sym = grid[c][r];
+                cell.innerHTML = (sym.id === 'dollar' || sym.id === 'star')
+                  ? `${sym.icon}<span class="scatter-tag">SCATTER</span>`
+                  : sym.icon;
+              }
+              if (wildCols[c]) {
+                const colEl = document.getElementById(`reel-col-${c}`);
+                const overlay = document.createElement('div');
+                overlay.className = 'expanded-wild-banner';
+                overlay.innerHTML = `
+                  <span class="wild-label">WILD</span>
+                  <span class="wild-tree-art">🌳</span>
+                  <span class="wild-mult-badge">x${wildCols[c]}</span>
+                `;
+                colEl.appendChild(overlay);
+              }
+            }
+          }
+
+          if (ticks >= 14) {
+            clearInterval(timer);
+            isSpinning = false;
+            document.getElementById('spinBtn').disabled = false;
+            document.getElementById('buyBonusBtn').disabled = false;
+            const totalWin = evaluateSpin(grid, wildCols, cfg);
+            resolve(totalWin);
+          }
+        }, stepDelay);
+      });
+    }
+
+    function evaluateSpin(grid, wildCols, cfg) {
+      let rawWin = 0;
+      const winCells = new Set();
+
+      // 1. Evaluate 10 Paylines (left to right)
+      for (const line of PAYLINES) {
+        let targetSym = null;
+        for (let c = 0; c < 5; c++) {
+          if (!wildCols[c]) {
+            const cellSym = grid[c][line[c]];
+            if (cellSym.id === 'dollar' || cellSym.id === 'star') break;
+            targetSym = cellSym;
+            break;
+          }
+        }
+        if (!targetSym && wildCols[0]) {
+          targetSym = SYMBOLS[4]; // Default fruit value if full wild line
+        }
+        if (!targetSym) continue;
+
+        let count = 0;
+        let lineMult = 1;
+        for (let c = 0; c < 5; c++) {
+          if (wildCols[c]) {
+            count++;
+            lineMult *= wildCols[c];
+          } else if (grid[c][line[c]].id === targetSym.id) {
+            count++;
+          } else {
+            break;
+          }
+        }
+
+        if (count >= 3) {
+          const multRate = count === 3 ? targetSym.p3 : (count === 4 ? targetSym.p4 : targetSym.p5);
+          const lineWin = currentBet * multRate * lineMult;
+          rawWin += lineWin;
+          for (let c = 0; c < count; c++) {
+            winCells.add(`${c}-${line[c]}`);
+          }
+        }
+      }
+
+      // 2. Evaluate Scatters
+      let dollarCount = 0;
+      let starCount = 0;
+      for (let c = 0; c < 5; c++) {
+        if (wildCols[c]) continue;
+        for (let r = 0; r < 3; r++) {
+          if (grid[c][r].id === 'dollar') dollarCount++;
+          if (grid[c][r].id === 'star') starCount++;
+        }
+      }
+      if (dollarCount >= 3) {
+        const dRate = dollarCount === 3 ? 3 : (dollarCount === 4 ? 12 : 60);
+        rawWin += currentBet * dRate;
+      }
+      if (starCount === 3) {
+        rawWin += currentBet * 12;
+      }
+
+      // Apply inverse bet-amount scaling so higher bets yield proportionally smaller returns
+      let totalWin = rawWin * cfg.payoutScale;
+
+      const maxCap = currentBet * 20000;
+      if (totalWin > maxCap) totalWin = maxCap;
+
+      winCells.forEach(key => {
+        const el = document.getElementById(`cell-${key}`);
+        if (el) el.classList.add('win-highlight');
+      });
+
+      const banner = document.getElementById('winBanner');
+      if (totalWin > 0) {
+        balance += totalWin;
+        updateUI();
+        banner.textContent = `🎉 المكسب الأخير: ${formatNum(totalWin)} NSP`;
+      } else {
+        banner.textContent = 'المكسب الأخير: 0.00 NSP';
+      }
+
+      return totalWin;
+    }
+
+    initReels();
+    updateUI();
+  </script>
+</body>
+</html>
