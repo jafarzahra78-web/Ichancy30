@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHANCE BET | منصة المراهنات والألعاب</title>
+  <style>
+    :root {
+      --bg-dark: #0b0e14;
+      --bg-panel: #131822;
+      --bg-card: #1a212e;
+      --bg-hover: #232c3d;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --red: #ef4444;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #263042;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo span {
+      color: var(--text-main);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background-color: var(--bg-card);
+      color: var(--accent);
+    }
+
+    .auth-box {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .balance-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    /* Main Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr 300px;
+      gap: 1rem;
+      padding: 1rem;
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr 290px;
+      }
+      .sidebar-left {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    /* Left Sidebar */
+    .category-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .category-item {
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+
+    .category-item:hover {
+      background-color: var(--bg-hover);
+      color: var(--accent);
+    }
+
+    .count-tag {
+      background: var(--bg-dark);
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Center Content */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-banner p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .section-block {
+      margin-bottom: 1.25rem;
+    }
+
+    /* Match Cards */
+    .match-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .match-info {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .match-league {
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .match-teams {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: var(--red);
+      border-radius: 50%;
+      margin-left: 5px;
+    }
+
+    .odds-group {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .odd-btn {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      min-width: 58px;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .odd-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .odd-btn.selected {
+      background-color: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .odd-label {
+      display: block;
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .odd-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Fast Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .game-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .game-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .game-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .game-tag {
+      font-size: 0.7rem;
+      color: var(--green);
+      margin-top: 0.2rem;
+    }
+
+    /* Betslip (Right Sidebar) */
+    .betslip-tabs {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .slip-tab {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.4rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .slip-tab.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    .slip-items {
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .slip-empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 2rem 0.5rem;
+      background: var(--bg-card);
+      border-radius: 6px;
+    }
+
+    .slip-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    .slip-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--red);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .stake-box {
+      background: var(--bg-card);
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .stake-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .stake-input {
+      width: 100px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.35rem 0.5rem;
+      border-radius: 4px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">⚡ CHANCE<span>BET</span></div>
+    <nav>
+      <button class="nav-btn active">مباريات مباشرة</button>
+      <button class="nav-btn">مباريات لم تبدأ</button>
+      <button class="nav-btn">كازينو</button>
+      <button class="nav-btn">كازينو مباشر</button>
+      <button class="nav-btn">الألعاب السريعة</button>
+      <button class="nav-btn">الرياضات الإلكترونية</button>
+    </nav>
+    <div class="auth-box">
+      <div class="balance-badge" id="balanceDisplay">الرصيد: 1,000.00 $</div>
+      <button class="btn btn-outline" onclick="alert('واجهة تجريبية للعرض على GitHub Pages')">تسجيل الدخول</button>
+      <button class="btn btn-primary" onclick="alert('واجهة تجريبية للعرض على GitHub Pages')">تسجيل</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Sidebar -->
+    <aside class="panel sidebar-left">
+      <div class="panel-title">الأقسام والبطولات</div>
+      <ul class="category-list">
+        <li class="category-item"><span>⚽ كرة القدم</span><span class="count-tag">142</span></li>
+        <li class="category-item"><span>🏀 كرة السلة</span><span class="count-tag">38</span></li>
+        <li class="category-item"><span>🎾 التنس</span><span class="count-tag">24</span></li>
+        <li class="category-item"><span>🎮 رياضات إلكترونية</span><span class="count-tag">19</span></li>
+        <li class="category-item"><span>🚀 ألعاب سريعة</span><span class="count-tag">15</span></li>
+        <li class="category-item"><span>🎰 كازينو مباشر</span><span class="count-tag">60</span></li>
+      </ul>
+    </aside>
+
+    <!-- Center Content -->
+    <section>
+      <div class="hero-banner">
+        <div>
+          <h2>بونص الرياضة والكازينو الحصري</h2>
+          <p>تجربة مراهنات سريعة ومباشرة مع احتمالات معززة وألعاب حصرية.</p>
+        </div>
+        <button class="btn btn-primary" onclick="alert('تم تفعيل العرض التجريبي!')">اكتشف العروض</button>
+      </div>
+
+      <!-- Live Matches -->
+      <div class="panel section-block">
+        <div class="panel-title">
+          <span><span class="live-dot"></span> مباريات مباشرة الآن</span>
+          <span style="font-size: 0.78rem; color: var(--accent);">احتمالات محدثة</span>
+        </div>
+
+        <div class="match-card" data-id="m1" data-match="ريال مدريد vs برشلونة">
+          <div class="match-info">
+            <div class="match-league">الدوري الإسباني • الشوط الثاني 64'</div>
+            <div class="match-teams">ريال مدريد (2) - (1) برشلونة</div>
+          </div>
+          <div class="odds-group">
+            <button class="odd-btn" onclick="toggleBet(this, 'm1', 'ريال مدريد vs برشلونة', 'فوز 1', 1.65)">
+              <span class="odd-label">1</span>
+              <span class="odd-val">1.65</span>
+            </button>
+            <button class="odd-btn" onclick="toggleBet(this, 'm1', 'ريال مدريد vs برشلونة', 'تعادل X', 3.40)">
+              <span class="odd-label">X</span>
+              <span class="odd-val">3.40</span>
+            </button>
+            <button class="odd-btn" onclick="toggleBet(this, 'm1', 'ريال مدريد vs برشلونة', 'فوز 2', 4.80)">
+              <span class="odd-label">2</span>
+              <span class="odd-val">4.80</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="match-card" data-id="m2" data-match="مانشستر سيتي vs ليفربول">
+          <div class="match-info">
+            <div class="match-league">الدوري الإنجليزي • الشوط الأول 31'</div>
+            <div class="match-teams">مانشستر سيتي (1) - (1) ليفربول</div>
+          </div>
+          <div class="odds-group">
+            <button class="odd-btn" onclick="toggleBet(this, 'm2', 'مانشستر سيتي vs ليفربول', 'فوز 1', 2.10)">
+              <span class="odd-label">1</span>
+              <span class="odd-val">2.10</span>
+            </button>
+            <button class="odd-btn" onclick="toggleBet(this, 'm2', 'مانشستر سيتي vs ليفربول', 'تعادل X', 3.15)">
+              <span class="odd-label">X</span>
+              <span class="odd-val">3.15</span>
+            </button>
+            <button class="odd-btn" onclick="toggleBet(this, 'm2', 'مانشستر سيتي vs ليفربول', 'فوز 2', 3.25)">
+              <span class="odd-label">2</span>
+              <span class="odd-val">3.25</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fast Games -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>🔥 الألعاب السريعة والحصرية</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">وضع تجريبي</span>
+        </div>
+        <div class="games-grid">
+          <div class="game-card" onclick="playMiniGame('Crash Rocket')">
+            <div class="game-icon">🚀</div>
+            <div class="game-title">Crash Rocket</div>
+            <div class="game-tag">مضاعف حتى x500</div>
+          </div>
+          <div class="game-card" onclick="playMiniGame('Golden Tree')">
+            <div class="game-icon">🌳</div>
+            <div class="game-title">Golden Tree</div>
+            <div class="game-tag">Buy Bonus</div>
+          </div>
+          <div class="game-card" onclick="playMiniGame('Zeus Fly')">
+            <div class="game-icon">⚡</div>
+            <div class="game-title">Zeus Fly</div>
+            <div class="game-tag">لعبة سريعة</div>
+          </div>
+          <div class="game-card" onclick="playMiniGame('Lucky Wheel')">
+            <div class="game-icon">🎡</div>
+            <div class="game-title">Range Wheel</div>
+            <div class="game-tag">جوائز فورية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Betslip -->
+    <aside class="panel">
+      <div class="panel-title">
+        <span>قسيمة رهانك</span>
+        <span class="count-tag" id="slipCount">0</span>
+      </div>
+
+      <div class="betslip-tabs">
+        <button class="slip-tab active">فردي</button>
+        <button class="slip-tab">متعدد</button>
+        <button class="slip-tab">احجز رهاناً</button>
+      </div>
+
+      <div class="slip-items" id="slipItems">
+        <div class="slip-empty">
+          لا توجد رهانات موضوعة بعد.<br />اضغط على أي احتمال لإضافته هنا.
+        </div>
+      </div>
+
+      <div class="stake-box">
+        <div class="stake-row">
+          <span>مبلغ الرهان ($):</span>
+          <input type="number" id="stakeInput" class="stake-input" value="10" min="1" oninput="updateSlipUI()" />
+        </div>
+        <div class="stake-row">
+          <span>إجمالي الاحتمالات:</span>
+          <strong id="totalOdds" style="color: var(--accent);">0.00</strong>
+        </div>
+        <div class="stake-row">
+          <span>الربح المحتمل:</span>
+          <strong id="potentialWin" style="color: var(--green);">0.00 $</strong>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 0.4rem;" onclick="placeBet()">
+          ضع الرهان الآن (تجريبي)
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    نموذج واجهة أمامية (Frontend Demo) مصمم للاستضافة على GitHub Pages • للأغراض التعليمية والتجريبية فقط.
+  </footer>
+
+  <script>
+    let balance = 1000.00;
+    let betslip = [];
+
+    function toggleBet(btn, id, match, pick, odd) {
+      const existingIndex = betslip.findIndex(item => item.id === id && item.pick === pick);
+      const card = btn.closest('.match-card');
+      card.querySelectorAll('.odd-btn').forEach(b => b.classList.remove('selected'));
+
+      if (existingIndex > -1) {
+        betslip.splice(existingIndex, 1);
+      } else {
+        betslip = betslip.filter(item => item.id !== id);
+        betslip.push({ id, match, pick, odd });
+        btn.classList.add('selected');
+      }
+      updateSlipUI();
+    }
+
+    function removeBet(index) {
+      const removed = betslip[index];
+      betslip.splice(index, 1);
+      const card = document.querySelector(`.match-card[data-id="${removed.id}"]`);
+      if (card) {
+        card.querySelectorAll('.odd-btn').forEach(b => b.classList.remove('selected'));
+      }
+      updateSlipUI();
+    }
+
+    function updateSlipUI() {
+      const container = document.getElementById('slipItems');
+      const countEl = document.getElementById('slipCount');
+      const totalOddsEl = document.getElementById('totalOdds');
+      const potentialWinEl = document.getElementById('potentialWin');
+      const stake = parseFloat(document.getElementById('stakeInput').value) || 0;
+
+      countEl.textContent = betslip.length;
+
+      if (betslip.length === 0) {
+        container.innerHTML = '<div class="slip-empty">لا توجد رهانات موضوعة بعد.<br />اضغط على أي احتمال لإضافته هنا.</div>';
+        totalOddsEl.textContent = '0.00';
+        potentialWinEl.textContent = '0.00 $';
+        return;
+      }
+
+      let totalOdds = 1;
+      container.innerHTML = '';
+
+      betslip.forEach((item, idx) => {
+        totalOdds *= item.odd;
+        const div = document.createElement('div');
+        div.className = 'slip-item';
+        div.innerHTML = `
+          <div class="slip-item-top">
+            <span>${item.pick} (${item.odd.toFixed(2)})</span>
+            <button class="remove-btn" onclick="removeBet(${idx})">✕</button>
+          </div>
+          <div style="color: var(--text-muted); font-size: 0.75rem;">${item.match}</div>
+        `;
+        container.appendChild(div);
+      });
+
+      totalOddsEl.textContent = totalOdds.toFixed(2);
+      potentialWinEl.textContent = (stake * totalOdds).toFixed(2) + ' $';
+    }
+
+    function placeBet() {
+      if (betslip.length === 0) {
+        alert('يرجى اختيار احتمال واحد على الأقل من المباريات.');
+        return;
+      }
+      const stake = parseFloat(document.getElementById('stakeInput').value) || 0;
+      if (stake <= 0 || stake > balance) {
+        alert('مبلغ الرهان غير صالح أو يتجاوز الرصيد التجريبي.');
+        return;
+      }
+      balance -= stake;
+      document.getElementById('balanceDisplay').textContent = `الرصيد: ${balance.toFixed(2)} $`;
+      alert(`تم تسجيل قسيمة الرهان التجريبية بنجاح بمبلغ ${stake.toFixed(2)} $!`);
+      betslip = [];
+      document.querySelectorAll('.odd-btn').forEach(b => b.classList.remove('selected'));
+      updateSlipUI();
+    }
+
+    function playMiniGame(name) {
+      const mult = (Math.random() * 4 + 1.1).toFixed(2);
+      alert(`لعبة ${name} (محاكاة): حققت مضاعف تجريبي x${mult}!`);
+    }
+  </script>
+</body>
+</html>
