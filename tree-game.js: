@@ -1,0 +1,327 @@
+(function () {
+  var SYMS = [
+    { id: 'wild',   icon: '🌳', mult: 12, wild: true },
+    { id: 'crown',  icon: '👑', mult: 8 },
+    { id: 'diamond',icon: '💎', mult: 6 },
+    { id: 'orange', icon: '🍊', mult: 4 },
+    { id: 'lemon',  icon: '🍋', mult: 3 }
+  ];
+
+  var BETS = [5, 10, 25, 50, 100];
+  var state = {
+    mounted: false,
+    spinning: false,
+    auto: false,
+    turbo: false,
+    x2: false,
+    bonusRunning: false,
+    bet: 10,
+    grid: []
+  };
+
+  function pickSym(allowWild) {
+    var r = Math.random();
+    if (allowWild && r < (state.x2 ? 0.16 : 0.10)) return SYMS[0];
+    if (r < 0.35) return SYMS[4];
+    if (r < 0.58) return SYMS[3];
+    if (r < 0.80) return SYMS[2];
+    return SYMS[1];
+  }
+
+  function initGrid() {
+    state.grid = [];
+    for (var c = 0; c < 5; c++) {
+      var col = [];
+      for (var r = 0; r < 3; r++) col.push(pickSym(c === 2 && r === 1));
+      state.grid.push(col);
+    }
+  }
+
+  function getBal() {
+    return typeof window.pts === 'number' ? window.pts : 0;
+  }
+
+  function setBal(v) {
+    window.pts = Math.max(0, Math.floor(v));
+    if (typeof window.upd === 'function') window.upd();
+  }
+
+  function toast(msg) {
+    if (typeof window.showToast === 'function') window.showToast(msg);
+  }
+
+  function fmtNum(n) {
+    return typeof window.fmt === 'function' ? window.fmt(n) : String(n);
+  }
+
+  function buildUI() {
+    var mount = document.getElementById('treeMount');
+    if (!mount) return;
+
+    mount.innerHTML = [
+      '<style>',
+      '.gt-wrap{background:radial-gradient(circle at top,#1c3b63,#071324 72%);border:1px solid rgba(250,204,21,.35);border-radius:18px;padding:14px;color:#f8fafc}',
+      '.gt-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:900}',
+      '.gt-title{color:#facc15;font-size:17px}',
+      '.gt-bal{background:#050f1e;border:1px solid rgba(250,204,21,.4);padding:5px 10px;border-radius:999px;font-size:12.5px;color:#fde047}',
+      '.gt-board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#050f1e;padding:10px;border-radius:14px;border:1px solid rgba(250,204,21,.45);direction:ltr}',
+      '.gt-cell{height:62px;border-radius:10px;background:#0f2440;border:1px solid rgba(148,163,184,.22);display:grid;place-items:center;font-size:28px;transition:transform .15s}',
+      '.gt-cell.wild{background:linear-gradient(145deg,#14532d,#064e3b);border-color:#4ade80;box-shadow:0 0 12px rgba(74,222,128,.35)}',
+      '.gt-cell.win{border-color:#facc15;background:rgba(250,204,21,.22);transform:scale(1.04)}',
+      '.gt-toggles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}',
+      '.gt-btn{border:1px solid rgba(148,163,184,.28);background:#102542;color:#e2e8f0;padding:8px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer}',
+      '.gt-btn.on{border-color:#facc15;background:#2a240b;color:#fde047}',
+      '.gt-bets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}',
+      '.gt-chip{border:1px solid rgba(148,163,184,.28);background:#0b1b30;color:#cbd5e1;padding:6px 11px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer}',
+      '.gt-chip.active{background:#facc15;color:#081324;border-color:#facc15}',
+      '.gt-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:10px}',
+      '.gt-buy{border:none;border-radius:12px;background:linear-gradient(135deg,#a855f7,#6d28d9);color:#fff;font-weight:900;font-size:13.5px;padding:13px;cursor:pointer}',
+      '.gt-spin{border:none;border-radius:12px;background:linear-gradient(135deg,#22c55e,#15803d);color:#052e16;font-weight:900;font-size:16px;padding:13px;cursor:pointer}',
+      '.gt-spin:disabled,.gt-buy:disabled{opacity:.5;cursor:not-allowed}',
+      '.gt-status{margin-top:10px;text-align:center;font-size:13px;font-weight:800;color:#bae6fd;min-height:20px}',
+      '</style>',
+      '<div class="gt-wrap">',
+      '  <div class="gt-head">',
+      '    <div class="gt-title">🌳 Golden Tree</div>',
+      '    <div class="gt-bal">🪙 <span id="gtBal">' + fmtNum(getBal()) + '</span></div>',
+      '  </div>',
+      '  <div class="gt-board" id="gtBoard"></div>',
+      '  <div class="gt-toggles">',
+      '    <button class="gt-btn" id="gtX2" type="button">2x فرصة</button>',
+      '    <button class="gt-btn" id="gtTurbo" type="button">⚡ توربو</button>',
+      '    <button class="gt-btn" id="gtAuto" type="button">🔁 تلقائي</button>',
+      '  </div>',
+      '  <div class="gt-bets" id="gtBets"></div>',
+      '  <div class="gt-actions">',
+      '    <button class="gt-buy" id="gtBuy" type="button">شراء بونص</button>',
+      '    <button class="gt-spin" id="gtSpin" type="button">دوران</button>',
+      '  </div>',
+      '  <div class="gt-status" id="gtStatus">جاهز للدوران</div>',
+      '</div>'
+    ].join('');
+
+    var betsWrap = document.getElementById('gtBets');
+    betsWrap.innerHTML = BETS.map(function (b) {
+      return '<button class="gt-chip' + (b === state.bet ? ' active' : '') + '" data-b="' + b + '" type="button">' + b + '</button>';
+    }).join('');
+
+    betsWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('.gt-chip');
+      if (!btn || state.spinning || state.bonusRunning) return;
+      state.bet = Number(btn.dataset.b);
+      window.bet = state.bet;
+      syncUI();
+    });
+
+    document.getElementById('gtX2').addEventListener('click', function () {
+      state.x2 = !state.x2;
+      syncUI();
+      toast(state.x2 ? 'تم تفعيل 2x' : 'تم إيقاف 2x');
+    });
+
+    document.getElementById('gtTurbo').addEventListener('click', function () {
+      state.turbo = !state.turbo;
+      syncUI();
+      toast(state.turbo ? 'التوربو مفعّل' : 'التوربو متوقف');
+    });
+
+    document.getElementById('gtAuto').addEventListener('click', function () {
+      state.auto = !state.auto;
+      syncUI();
+      if (state.auto && !state.spinning && !state.bonusRunning) runSpin();
+    });
+
+    document.getElementById('gtBuy').addEventListener('click', buyBonus);
+    document.getElementById('gtSpin').addEventListener('click', function () { runSpin(); });
+
+    renderBoard({}, {});
+    syncUI();
+  }
+
+  function renderBoard(winMap, treeCols) {
+    var board = document.getElementById('gtBoard');
+    if (!board) return;
+    winMap = winMap || {};
+    treeCols = treeCols || {};
+    var html = '';
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 5; c++) {
+        var sym = (state.grid[c] && state.grid[c][r]) || SYMS[4];
+        var cls = 'gt-cell';
+        if (sym.wild || treeCols[c]) cls += ' wild';
+        if (winMap[c + '_' + r]) cls += ' win';
+        html += '<div class="' + cls + '">' + sym.icon + '</div>';
+      }
+    }
+    board.innerHTML = html;
+  }
+
+  function syncUI() {
+    var balEl = document.getElementById('gtBal');
+    if (balEl) balEl.textContent = fmtNum(getBal());
+
+    var x2El = document.getElementById('gtX2');
+    var tbEl = document.getElementById('gtTurbo');
+    var auEl = document.getElementById('gtAuto');
+    var spEl = document.getElementById('gtSpin');
+    var buEl = document.getElementById('gtBuy');
+
+    if (x2El) x2El.classList.toggle('on', state.x2);
+    if (tbEl) tbEl.classList.toggle('on', state.turbo);
+    if (auEl) auEl.classList.toggle('on', state.auto);
+
+    document.querySelectorAll('#gtBets .gt-chip').forEach(function (chip) {
+      chip.classList.toggle('active', Number(chip.dataset.b) === state.bet);
+    });
+
+    var cost = state.bet + (state.x2 ? Math.ceil(state.bet * 0.25) : 0);
+    if (buEl) {
+      buEl.textContent = 'بونص (' + fmtNum(state.bet * 50) + ')';
+      buEl.disabled = state.spinning || state.bonusRunning;
+    }
+    if (spEl) {
+      spEl.textContent = state.x2 ? 'دوران (' + cost + ')' : 'دوران';
+      spEl.disabled = state.spinning || state.bonusRunning;
+    }
+  }
+
+  function evaluateRound(forcedCols, stake, onFinish) {
+    state.spinning = true;
+    syncUI();
+    var st = document.getElementById('gtStatus');
+    if (st) st.textContent = 'جاري الدوران...';
+
+    var ticks = 0;
+    var maxTicks = state.turbo ? 5 : 9;
+    var iv = setInterval(function () {
+      for (var c = 0; c < 5; c++) {
+        for (var r = 0; r < 3; r++) state.grid[c][r] = pickSym(true);
+      }
+      renderBoard({}, {});
+      ticks++;
+      if (ticks >= maxTicks) {
+        clearInterval(iv);
+
+        var treeCols = forcedCols || {};
+        for (var c2 = 0; c2 < 5; c2++) {
+          if (!treeCols[c2] && Math.random() < (state.x2 ? 0.22 : 0.12)) {
+            treeCols[c2] = true;
+          }
+          if (treeCols[c2]) {
+            for (var r2 = 0; r2 < 3; r2++) state.grid[c2][r2] = SYMS[0];
+          }
+        }
+
+        var winMap = {};
+        var totalWin = 0;
+        var treeCount = Object.keys(treeCols).length;
+
+        for (var row = 0; row < 3; row++) {
+          var first = state.grid[0][row];
+          var streak = 1;
+          for (var col = 1; col < 5; col++) {
+            var cur = state.grid[col][row];
+            if (cur.id === first.id || cur.wild || first.wild) streak++;
+            else break;
+          }
+          if (streak >= 3) {
+            var mult = (first.mult || 3) * (streak - 2) * (1 + treeCount * 0.4);
+            totalWin += Math.round(stake * mult * 0.45);
+            for (var k = 0; k < streak; k++) winMap[k + '_' + row] = true;
+          }
+        }
+
+        state.spinning = false;
+        renderBoard(winMap, treeCols);
+        syncUI();
+
+        if (totalWin > 0) {
+          setBal(getBal() + totalWin);
+          if (st) st.textContent = 'ربحت ' + fmtNum(totalWin) + ' نقطة!';
+        } else {
+          if (st) st.textContent = 'لا يوجد فوز هذه اللفة';
+        }
+        if (onFinish) onFinish(totalWin);
+      }
+    }, state.turbo ? 55 : 80);
+  }
+
+  function runSpin() {
+    if (state.spinning || state.bonusRunning) return;
+    var stake = state.bet;
+    var cost = stake + (state.x2 ? Math.ceil(stake * 0.25) : 0);
+    if (getBal() < cost) {
+      state.auto = false;
+      syncUI();
+      toast('الرصيد غير كافٍ');
+      return;
+    }
+    setBal(getBal() - cost);
+    evaluateRound(null, stake, function () {
+      var nextCost = state.bet + (state.x2 ? Math.ceil(state.bet * 0.25) : 0);
+      if (state.auto && getBal() >= nextCost) {
+        setTimeout(runSpin, state.turbo ? 240 : 520);
+      } else if (state.auto) {
+        state.auto = false;
+        syncUI();
+      }
+    });
+  }
+
+  function buyBonus() {
+    if (state.spinning || state.bonusRunning) return;
+    var cost = state.bet * 50;
+    if (getBal() < cost) {
+      toast('الرصيد غير كافٍ لشراء البونص');
+      return;
+    }
+    setBal(getBal() - cost);
+    state.bonusRunning = true;
+    syncUI();
+
+    var step = 0;
+    var total = 0;
+    var stake = state.bet;
+
+    function nextStep() {
+      if (step >= 5) {
+        state.bonusRunning = false;
+        syncUI();
+        var st = document.getElementById('gtStatus');
+        if (st) st.textContent = 'انتهى البونص — مجموع الربح: ' + fmtNum(total);
+        return;
+      }
+      step++;
+      var cols = {};
+      cols[step % 5] = true;
+      cols[(step + 2) % 5] = true;
+      evaluateRound(cols, stake, function (win) {
+        total += win;
+        setTimeout(nextStep, state.turbo ? 260 : 500);
+      });
+    }
+    nextStep();
+  }
+
+  window.mountTreeGame = function () {
+    if (!state.mounted) {
+      initGrid();
+      buildUI();
+      state.mounted = true;
+    } else {
+      syncUI();
+    }
+  };
+
+  window.onTreeWalletSync = function (ptsVal, betVal) {
+    if (typeof betVal === 'number' && BETS.indexOf(betVal) !== -1) {
+      state.bet = betVal;
+    }
+    syncUI();
+  };
+
+  window.stopTreeAuto = function () {
+    state.auto = false;
+    syncUI();
+  };
+})();
